@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rclone · Google Drive Sync · Hans Knüpfer</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Lato', sans-serif; font-size: 16px; line-height: 1.8; color: #2d2d2d; background: #fff; }
+a { color: #1e5c30; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page { max-width: 760px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+h1 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 300; font-size: 2rem; color: #12371e;
+  margin-bottom: 0.4rem;
+}
+.subtitle {
+  font-size: 0.85rem; color: #888;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+h2 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 300; font-size: 1.15rem; color: #12371e;
+  margin-top: 2.2rem; margin-bottom: 0.6rem;
+  padding-bottom: 0.4rem; border-bottom: 1px solid #d8e8dc;
+}
+p { margin-bottom: 1rem; }
+.meta {
+  margin-top: 3rem; padding-top: 1.2rem;
+  border-top: 1px solid #eef4f0;
+  font-size: 0.8rem; color: #aaa;
+}
+.meta a { color: #aaa; }
+
+[data-lang="en"] .lang-de { display: none; }
+[data-lang="de"] .lang-en { display: none; }
+
+.lang-toggle {
+  float: right;
+  background: #f3faf5; border: 1px solid #d8e8dc;
+  color: #1e5c30; font-size: 0.85rem; padding: 3px 10px; border-radius: 11px;
+  cursor: pointer; margin-top: 0.3rem;
+}
+.lang-toggle:hover { background: #e6f4eb; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <button class="lang-toggle" onclick="toggleLang()">🇬🇧 🇩🇪</button>
+
+  <h1>rclone – Google Drive Sync</h1>
+  <div class="subtitle">
+    <span class="lang-en">Personal application · Hans Knüpfer</span>
+    <span class="lang-de">Persönliche Anwendung · Hans Knüpfer</span>
+  </div>
+
+  <section>
+    <h2><span class="lang-en">About this application</span><span class="lang-de">Über diese Anwendung</span></h2>
+    <p class="lang-en">
+      This is a private, personal OAuth application used by Hans Knüpfer to run
+      <a href="https://rclone.org" target="_blank">rclone</a>,
+      an open-source command-line tool for cloud storage synchronisation.
+      The application is used exclusively to synchronise files between personal
+      computers and a personal Google Drive account.
+    </p>
+    <p class="lang-de">
+      Dies ist eine private, persönliche OAuth-Anwendung von Hans Knüpfer, die
+      <a href="https://rclone.org" target="_blank">rclone</a>
+      verwendet – ein quelloffenes Kommandozeilenprogramm zur Synchronisierung
+      von Cloud-Speichern. Die Anwendung dient ausschließlich der Synchronisierung
+      von Dateien zwischen persönlichen Computern und einem persönlichen
+      Google-Drive-Konto.
+    </p>
+
+    <h2><span class="lang-en">Purpose and scope</span><span class="lang-de">Zweck und Umfang</span></h2>
+    <p class="lang-en">
+      The application accesses Google Drive solely to read and write files
+      belonging to the account holder. No data is collected, stored on external
+      servers, shared with third parties, or used for any commercial purpose.
+      Only the account owner uses this application.
+    </p>
+    <p class="lang-de">
+      Die Anwendung greift auf Google Drive ausschließlich zu, um Dateien des
+      Kontoinhabers zu lesen und zu schreiben. Es werden keine Daten gesammelt,
+      auf externen Servern gespeichert, an Dritte weitergegeben oder für
+      kommerzielle Zwecke verwendet. Nur der Kontoinhaber nutzt diese Anwendung.
+    </p>
+
+    <h2><span class="lang-en">Contact</span><span class="lang-de">Kontakt</span></h2>
+    <p>
+      Hans Knüpfer<br>
+      Institut für Mathematik · Universität Heidelberg<br>
+      Im Neuenheimer Feld 205 · 69120 Heidelberg
+    </p>
+  </section>
+
+  <div class="meta">
+    <a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-de">Datenschutzerklärung</span></a>
+    &nbsp;·&nbsp;
+    <a href="../index.html"><span class="lang-en">Main page</span><span class="lang-de">Hauptseite</span></a>
+  </div>
+
+</div>
+<script>
+function getLang(){ return document.documentElement.getAttribute('data-lang') || 'en'; }
+function setLang(l){
+  document.documentElement.setAttribute('data-lang', l);
+  document.documentElement.lang = l;
+  try{ localStorage.setItem('ag-lang', l); }catch(e){}
+}
+function toggleLang(){ setLang(getLang()==='en'?'de':'en'); }
+(function(){
+  try{ const s=localStorage.getItem('ag-lang'); if(s==='en'||s==='de') setLang(s); }catch(e){}
+})();
+</script>
+</body>
+</html>
